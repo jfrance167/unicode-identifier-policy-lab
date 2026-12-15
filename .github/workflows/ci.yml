@@ -17,7 +17,16 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.13.7'
+          python-version: '3.13'
+      - name: Verify the Unicode model runtime
+        run: |
+          python - <<'PY'
+          import platform
+          import unicodedata
+          from unicode_lab.model import _guard_runtime
+          print(platform.python_version(), unicodedata.unidata_version)
+          _guard_runtime()
+          PY
       - run: python -m unittest discover -s tests -v
       - run: python -O -m unittest discover -s tests -v
       - run: python -m compileall -q unicode_lab scripts tests
